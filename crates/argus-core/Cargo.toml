@@ -1,0 +1,29 @@
+[package]
+name = "argus-core"
+description = "argus trusted core — ledger, retrieval, guard over SQLite + FTS5."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+blake3.workspace = true
+libc = "0.2"
+regex.workspace = true
+# The ONNX Runtime binary is fetched once at build time (rustls, no OpenSSL dependency). The
+# Hugging Face client is left out: the model is read from local files only (`embed::Embedder`).
+fastembed = { version = "5", optional = true, default-features = false, features = [
+    "ort-download-binaries-rustls-tls",
+] }
+usearch = { version = "=2.26.5", optional = true }
+
+[features]
+# Semantic retrieval: in-process embeddings (fastembed/ONNX), vectors stored as BLOBs in the
+# store, exact cosine scan in Rust plus an optional USearch ANN sidecar. Opt-in for the library;
+# every adapter enables it.
+embed = ["dep:fastembed", "dep:usearch"]
+
