@@ -1,0 +1,55 @@
+# Argus read-only dashboard and JSON API. Loopback only, GET only, no authentication layer: the
+# boundary is the loopback bind, the Host allow-list in argus-http and the address deny-list here.
+[Unit]
+Description=Argus local read-only dashboard and API
+Documentation=https://github.com/chrpeq/argus#dashboard-and-http-api
+After=local-fs.target
+StartLimitIntervalSec=60s
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/argus-http
+Environment=ARGUS_CONFIG=/etc/argus/argus.json
+Environment=ARGUS_HTTP_ADDR=127.0.0.1:7433
+Environment=RAYON_NUM_THREADS=4
+Environment=OMP_NUM_THREADS=4
+WorkingDirectory=/var/lib/argus
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=30s
+TimeoutStopSec=15s
+MemoryMax=3G
+TasksMax=256
+LimitNOFILE=1024
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+# SQLite's read-only WAL reader may create -shm/-wal sidecars, so the state directory is
+# writable for those files while the store itself and the evidence lanes are bound read-only.
+# Optional lanes carry "-" so a missing one never blocks start-up; the store never does.
+ReadWritePaths=/var/cache/argus /var/lib/argus
+ReadOnlyPaths=/var/lib/argus/argus.sqlite3 -/var/lib/argus/bk -/var/lib/argus/spool
+ReadOnlyPaths=-/var/lib/argus/sync-success.json -/var/lib/argus/integrity-status.json -/var/lib/argus/sync.lock
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

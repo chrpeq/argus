@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the Argus sync every 15 minutes
+Documentation=https://github.com/chrpeq/argus#scheduled-runner
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+AccuracySec=1min
+Unit=argus-sync.service
+
+[Install]
+WantedBy=timers.target

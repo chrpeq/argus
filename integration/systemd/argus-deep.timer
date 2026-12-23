@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the Argus deep reconcile daily
+Documentation=https://github.com/chrpeq/argus#scheduled-runner
+
+[Timer]
+OnCalendar=*-*-* 03:40:00
+RandomizedDelaySec=10min
+Persistent=true
+Unit=argus-deep.service
+
+[Install]
+WantedBy=timers.target

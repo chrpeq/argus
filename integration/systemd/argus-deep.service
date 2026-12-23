@@ -1,0 +1,46 @@
+# Argus daily deep run: the sync pass plus a prune of rows a corpus rule no longer admits, a full
+# reconcile against disk, a WAL checkpoint and a full integrity check whose dated result `argus
+# health` reads. Started by argus-deep.timer; it waits for a running shallow sync to finish.
+[Unit]
+Description=Argus deep reconcile and integrity check
+Documentation=https://github.com/chrpeq/argus#scheduled-runner
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/argus sync --deep
+Environment=ARGUS_CONFIG=/etc/argus/argus.json
+Environment=RAYON_NUM_THREADS=4
+Environment=OMP_NUM_THREADS=4
+WorkingDirectory=/var/lib/argus
+UMask=0077
+TimeoutStartSec=90min
+MemoryMax=6G
+TasksMax=256
+Nice=10
+IOSchedulingClass=idle
+# Read any corpus file, write only the Argus state, cache and log directories, reach no network:
+# the embedding model is read from local files, so the runner never needs a socket beyond AF_UNIX.
+# CAP_LINUX_IMMUTABLE lets the runner seal each published ANN index file against truncation.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_LINUX_IMMUTABLE
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/argus /var/cache/argus /var/log/argus
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+IPAddressDeny=any
+RestrictAddressFamilies=AF_UNIX
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
