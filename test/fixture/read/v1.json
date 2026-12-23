@@ -1,0 +1,11 @@
+{
+  "contract": 1,
+  "events": [
+    {"kind": "ai.turn", "source": "hook:claude", "scope": "argus", "session": "abc123", "status": "ok"},
+    {"kind": "ai.tool", "source": "hook:codex", "scope": "argus", "session": "abc123", "status": "fail"},
+    {"kind": "cmd.run", "source": "hook:zsh", "scope": "other", "session": "xyz789", "status": "ok"}
+  ],
+  "search": "silver heron ledger",
+  "search_files": ["contract.md", "alternate.md"],
+  "linked_event": {"kind": "note", "source": "hook:codex", "ref_file": "contract.md", "session": "linked999", "status": "ok"}
+}
