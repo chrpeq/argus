@@ -1,0 +1,90 @@
+{
+  "note": "Recorded query set for the demo corpus. `expect` is the planted document; `hybrid_rank` and `fts_rank` are the ranks recorded by test/eval_demo.py --record (null: not in the top `limit`).",
+  "limit": 5,
+  "queries": [
+    {
+      "id": "q01",
+      "query": "how do I bring back history after the database got corrupted",
+      "expect": "backup-restore.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q02",
+      "query": "the machine ran out of storage space",
+      "expect": "disk-full.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q03",
+      "query": "can an assistant delete records on its own",
+      "expect": "agent-permissions.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q04",
+      "query": "how frequently is the search index refreshed",
+      "expect": "timer-schedule.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q05",
+      "query": "host names stopped turning into addresses",
+      "expect": "dns-outage.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q06",
+      "query": "safely change the table layout of the event store",
+      "expect": "database-migration.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q07",
+      "query": "stop log files growing forever",
+      "expect": "log-rotation.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q08",
+      "query": "isolated python dependencies for each project",
+      "expect": "python-venv.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q09",
+      "query": "new graphics card driver left the display black",
+      "expect": "gpu-driver.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q10",
+      "query": "add a network printer",
+      "expect": "printer-setup.md",
+      "hybrid_rank": 1,
+      "fts_rank": null
+    },
+    {
+      "id": "q11",
+      "query": "RandomizedDelaySec",
+      "expect": "timer-schedule.md",
+      "hybrid_rank": 1,
+      "fts_rank": 1
+    },
+    {
+      "id": "q12",
+      "query": "lpadmin",
+      "expect": "printer-setup.md",
+      "hybrid_rank": 1,
+      "fts_rank": 1
+    }
+  ]
+}
