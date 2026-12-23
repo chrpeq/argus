@@ -1,0 +1,19 @@
+[package]
+name = "argus-mcp"
+description = "argus MCP adapter — exposes the trusted core as MCP tools (rmcp/stdio). Thin + replaceable."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "argus-mcp"
+path = "src/main.rs"
+
+[dependencies]
+argus-core = { path = "../argus-core", features = ["embed"] }
+rmcp.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
