@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Argus — local history and recall</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--surface:#141d2a;--raised:#1c2939;--line:#607992;--text:#f0f4fa;--muted:#b7c4d4;--accent:#8dbbff;--good:#9de4b9;--warn:#ffd08a;--bad:#ff9ea8;--space:clamp(1rem,2vw,2rem);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);line-height:1.5}a{color:var(--accent)}button,input,select{font:inherit}button,select,input{min-height:2.5rem;border:1px solid var(--line);border-radius:.45rem;background:var(--raised);color:var(--text)}button{cursor:pointer;padding:.45rem .8rem}button:hover{background:#2a3c53}button:disabled{opacity:.5;cursor:default}input,select{padding:.45rem .65rem}input{min-width:0}input::placeholder{color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.skip{position:absolute;inset-block-start:-4rem;inset-inline-start:1rem;background:var(--accent);color:var(--bg);padding:.5rem;z-index:10}.skip:focus{inset-block-start:.5rem}.shell{max-width:90rem;margin-inline:auto;padding-inline:var(--space)}header{border-block-end:1px solid var(--line);background:var(--surface)}.top{display:flex;align-items:flex-start;gap:1rem;justify-content:space-between;padding-block:1.25rem}.eyebrow,.label{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted)}h1{margin:.1rem 0;font-size:clamp(1.45rem,2.2vw,2rem);line-height:1.25}h2{font-size:1.25rem;line-height:1.25;margin:0}h3{font-size:1rem;margin:0}p{margin:.3rem 0}.intro{color:var(--muted);max-width:72ch}.read-only{white-space:nowrap;padding:.25rem .6rem;border:1px solid var(--line);border-radius:2rem;color:var(--good);font-size:.75rem;font-weight:700}.jump{display:flex;gap:.75rem;flex-wrap:wrap;padding-block:.5rem 1rem}.jump a{min-height:1.8rem}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-block:1.25rem}.metric,.panel{background:var(--surface);border:1px solid #364b64;border-radius:.75rem}.metric{padding:1rem;min-width:0}.metric strong{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric progress{display:block;width:100%;height:.4rem;margin-block:.35rem;accent-color:var(--good)}.metric small{display:block;color:var(--muted);line-height:1.35}.status-good{color:var(--good)}.status-warn{color:var(--warn)}.status-bad{color:var(--bad)}main{padding-block:.1rem 3rem}.panel{margin-block:1rem;scroll-margin-block-start:1rem;overflow:hidden}.panel-head{display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1rem;border-block-end:1px solid #364b64}.panel-head p{color:var(--muted);font-size:.86rem}.panel-body{padding:1rem}.toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;margin-block-end:.75rem}.field{display:flex;flex-direction:column;gap:.2rem;min-width:8rem}.field label{font-size:.8rem;color:var(--muted);font-weight:650}.field.grow{flex:1;min-width:min(100%,16rem)}.toolbar button{align-self:end}.results-summary{color:var(--muted);font-size:.86rem;margin-block:.75rem}.state{border:1px dashed var(--line);border-radius:.5rem;padding:1rem;color:var(--muted);min-height:4rem}.state strong{display:block;color:var(--text)}.state button{margin-block-start:.5rem}.notice{background:#293447;border-inline-start:4px solid var(--warn);padding:.75rem 1rem;border-radius:.2rem;margin-block:.75rem}.split{display:grid;align-items:start;grid-template-columns:minmax(0,1.5fr) minmax(16rem,.8fr);gap:1rem}.stack{display:grid;gap:.55rem}.item{border:1px solid #364b64;border-radius:.5rem;padding:.75rem;background:#192534;min-width:0}.item-head{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline}.item-head strong{color:var(--accent)}.meta{color:var(--muted);font-size:.78rem}.event-text,.snippet,.path{overflow-wrap:anywhere;white-space:pre-wrap}.event-text{margin-block:.4rem}.path{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.8rem;user-select:all;color:var(--accent)}.snippet{color:var(--muted);font-size:.86rem}.facts{display:flex;gap:.75rem;flex-wrap:wrap;color:var(--muted);font-size:.78rem}.pager{display:flex;align-items:center;gap:.7rem;justify-content:flex-end;margin-block-start:.75rem}.spark{width:100%;height:5rem;background:#111c2a;border-radius:.4rem}.spark-note{color:var(--muted);font-size:.8rem}.detail{color:var(--muted);font-size:.82rem}.detail summary{cursor:pointer;min-height:2rem}.coverage-list,.health-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.evidence{border:1px solid #364b64;border-radius:.5rem;padding:.75rem}.evidence strong{display:block}.dupe-path{display:block;margin-block:.3rem}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:980px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.coverage-list,.health-list{grid-template-columns:1fr}}@media(max-width:380px){.summary{grid-template-columns:1fr 1fr;gap:.5rem}.metric{padding:.65rem}.metric strong{font-size:1.1rem}.top{gap:.5rem}.read-only{font-size:.65rem;padding:.2rem}.toolbar{display:grid;grid-template-columns:1fr 1fr}.field,.field.grow{min-width:0}.field.wide,.toolbar button{grid-column:1/-1}.pager{justify-content:space-between}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="shell"><div class="top"><div><div class="eyebrow">Argus</div><h1>Local history and recall</h1><p class="intro">Review what happened, find the source, and check capture and search coverage.</p></div><span class="read-only">Read only · local</span></div><nav class="jump" aria-label="Page sections"><a href="#search">Search</a><a href="#activity">Activity</a><a href="#coverage">Coverage</a><a href="#health">Health</a><a href="#duplicates">Duplicates</a></nav></div></header>
+<main class="shell" id="main">
+<div class="summary" role="group" aria-label="At a glance"><div class="metric"><span class="label">Events</span><strong id="metric-events">—</strong><small>Recorded history</small></div><div class="metric"><span class="label">Indexed files</span><strong id="metric-files">—</strong><small>Searchable corpus</small></div><div class="metric"><span class="label">Vectors</span><strong id="metric-vectors">—</strong><small>Semantic coverage</small></div><div class="metric"><span class="label">Freshness</span><strong id="metric-freshness">Checking</strong><progress id="freshness-gauge" max="900" value="0" aria-label="Sync budget remaining in seconds"></progress><small id="freshness-detail">Checking last successful sync</small><small id="sync-timer-detail">Checking sync timer</small></div></div>
+<section class="panel" id="search" aria-labelledby="search-title"><div class="panel-head"><div><h2 id="search-title">Search history and sources</h2><p>One search combines exact text and related content. Results show why they ranked.</p></div></div><div class="panel-body"><form id="search-form" class="toolbar" role="search"><div class="field grow wide"><label for="search-query">Search terms</label><input id="search-query" type="search" autocomplete="off" maxlength="500" placeholder="Words, a topic, or a known phrase"></div><button type="submit">Search</button></form><div id="search-status" class="results-summary" role="status" aria-live="polite">Enter a query to search indexed sources.</div><div id="search-results" class="stack"><div class="state">Results will appear here. Try a distinctive term from a recent project.</div></div><div id="search-pager" class="pager" hidden><button id="search-prev" type="button">Previous</button><span id="search-page"></span><button id="search-next" type="button">Next</button></div></div></section>
+<section class="panel" id="activity" aria-labelledby="activity-title"><div class="panel-head"><div><h2 id="activity-title">Activity timeline</h2><p>Recent events in stable newest-first order.</p></div><button id="activity-refresh" type="button">Refresh activity</button></div><div class="panel-body"><div class="toolbar"><div class="field"><label for="filter-kind">Kind</label><select id="filter-kind"><option value="">All kinds</option><option value="ai">AI</option><option value="cmd">Commands</option><option value="decision">Decisions</option><option value="note">Notes</option></select></div><div class="field"><label for="filter-source">Source</label><select id="filter-source"><option value="">All sources</option><option value="hook:claude">Claude</option><option value="hook:codex">Codex</option><option value="hook:zsh">Human shell</option></select></div><div class="field"><label for="filter-status">Status</label><select id="filter-status"><option value="">Any status</option><option value="ok">Success</option><option value="fail">Failure</option><option value="interrupted">Interrupted</option></select></div><div class="field"><label for="filter-scope">Scope</label><input id="filter-scope" type="text" maxlength="200" placeholder="Project path"></div><div class="field"><label for="filter-session">Session</label><input id="filter-session" type="text" maxlength="200" placeholder="Session id"></div><button id="activity-reset" type="button">Clear filters</button></div><svg id="activity-spark" class="spark" role="img" aria-label="Six-hour event rate from server counts"></svg><div id="spark-note" class="spark-note">Six-hour event rate will appear when activity loads.</div><div id="activity-status" class="results-summary" role="status" aria-live="polite">Loading activity…</div><div id="activity-results" class="stack"><div class="state">Loading recent events…</div></div><div id="activity-pager" class="pager" hidden><button id="activity-prev" type="button">Previous</button><span id="activity-page"></span><button id="activity-next" type="button">Next</button></div></div></section>
+<div class="split"><section class="panel" id="coverage" aria-labelledby="coverage-title"><div class="panel-head"><div><h2 id="coverage-title">Capture coverage</h2><p>Source evidence and gaps reported by Argus.</p></div></div><div class="panel-body"><div id="coverage-content" class="state" role="status">Checking capture coverage…</div></div></section><section class="panel" id="health" aria-labelledby="health-title"><div class="panel-head"><div><h2 id="health-title">System health</h2><p>Ledger, projection and retrieval state.</p></div><button id="health-refresh" type="button">Refresh health</button></div><div class="panel-body"><div id="health-content" class="state" role="status">Checking system health…</div></div></section></div>
+<section class="panel" id="duplicates" aria-labelledby="duplicates-title"><div class="panel-head"><div><h2 id="duplicates-title">Duplicate evidence</h2><p>Matching indexed content. Paths are selectable for copying; no file is served from here.</p></div><button id="duplicates-refresh" type="button">Refresh duplicates</button></div><div class="panel-body"><div id="duplicates-status" class="results-summary" role="status" aria-live="polite">Loading duplicate groups…</div><div id="duplicates-results" class="stack"><div class="state">Loading duplicate groups…</div></div><div id="duplicates-pager" class="pager" hidden><button id="duplicates-prev" type="button">Previous</button><span id="duplicates-page"></span><button id="duplicates-next" type="button">Next</button></div></div></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const LIMIT=20;
+const state={activity:0,search:0,duplicates:0,query:'',controllers:{},timers:{}};
+const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined&&txt!==null)x.textContent=String(txt);return x};
+const clear=node=>{while(node.firstChild)node.removeChild(node.firstChild)};
+const show=(node,...children)=>{clear(node);for(const child of children)node.append(child)};
+const number=x=>Number.isFinite(Number(x))?Number(x).toLocaleString():'—';
+const countLabel=(n,unit)=>number(n)+' '+unit+(Number(n)===1?'':'s');
+const stamp=x=>{let n=Number(x);if(!Number.isFinite(n))return String(x??'Unknown time');if(n<1e12)n*=1000;const d=new Date(n);return Number.isNaN(d.getTime())?'Unknown time':d.toLocaleString()};
+const age=x=>{let n=Number(x);if(!Number.isFinite(n))return 'Unknown';if(n>1e12)n/=1000;const s=Math.max(0,Math.floor(Date.now()/1000-n));const amount=s<60?s:s<3600?Math.floor(s/60):s<86400?Math.floor(s/3600):Math.floor(s/86400);const unit=s<60?'second':s<3600?'minute':s<86400?'hour':'day';return `${amount} ${unit}${amount===1?'':'s'}`};
+const stateBox=(title,body,action)=>{const box=el('div','state');box.append(el('strong','',title),el('span','',body));if(action){const b=el('button','',action.label);b.type='button';b.addEventListener('click',action.run);box.append(b)}return box};
+function apiUrl(route,params){const u=new URL('/api/v1/'+route,location.origin);for(const [k,v] of Object.entries(params||{}))if(v!==''&&v!==undefined&&v!==null)u.searchParams.set(k,String(v));return u.pathname+u.search}
+async function request(key,route,params){state.controllers[key]?.abort();const controller=new AbortController();state.controllers[key]=controller;const response=await fetch(apiUrl(route,params),{signal:controller.signal,cache:'no-store',credentials:'same-origin'});if(!response.ok)throw Error('request failed');const data=await response.json();if(controller.signal.aborted)throw new DOMException('Superseded request','AbortError');if(data.error)throw Error('request failed');return data}
+function friendlyError(target,label,retry){show($(target),stateBox(`${label} unavailable`,'Argus could not load this section. Check the local service, then retry.',{label:'Retry',run:retry}))}
+function pageControls(name,total,offset){const pager=$(name+'-pager');const pages=Math.max(1,Math.ceil(total/LIMIT));const page=Math.floor(offset/LIMIT)+1;pager.hidden=total<=LIMIT;$(name+'-page').textContent=`Page ${page} of ${pages}`;$(name+'-prev').disabled=offset===0;$(name+'-next').disabled=offset+LIMIT>=total}
+function saveState(){const u=new URL(location.href);for(const k of ['kind','source','status']){const v=$('filter-'+k).value;if(v)u.searchParams.set(k,v);else u.searchParams.delete(k)}if(state.activity)u.searchParams.set('activityPage',String(state.activity/LIMIT+1));else u.searchParams.delete('activityPage');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+function restoreState(){const p=new URLSearchParams(location.search);for(const k of ['kind','source','status']){const input=$('filter-'+k),value=p.get(k);if(value&&input.tagName==='SELECT'&&Array.from(input.options).some(o=>o.value===value))input.value=value;else if(value&&input.tagName==='INPUT')input.value=value}const page=Number(p.get('activityPage'));state.activity=Number.isInteger(page)&&page>0&&page<=10000?(page-1)*LIMIT:0}
+function eventText(event){const p=event.payload;if(typeof p==='string')return p.slice(0,400);if(!p||typeof p!=='object')return '';for(const key of ['text','message','cmd','command','summary','scope'])if(typeof p[key]==='string')return p[key].slice(0,400);return ''}
+function eventCard(event){const card=el('article','item'),head=el('div','item-head');head.append(el('strong','',event.kind||'Event'),el('span','meta',stamp(event.ts)),el('span','meta',event.source||'Unknown source'));card.append(head);const msg=eventText(event);if(msg)card.append(el('p','event-text',msg));const facts=el('div','facts');facts.append(el('span','','Event '+String(event.id??'—')));if(event.scope)facts.append(el('span','','Scope '+event.scope));if(event.session)facts.append(el('span','','Session '+event.session));card.append(facts);if(event.ref){const d=el('details','detail');d.append(el('summary','','Source reference'),el('div','path',event.ref));card.append(d)}return card}
+function renderRate(counts,windowEnd,pageItems){
+  const svg=$('activity-spark');clear(svg);svg.setAttribute('viewBox','0 0 360 80');
+  const max=Math.max(1,...counts);
+  for(let i=0;i<12;i++){
+    const h=60*counts[i]/max;
+    const bar=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    for(const [k,v] of Object.entries({x:5+i*30,y:68-h,width:22,height:h,fill:'#8dbbff'}))bar.setAttribute(k,String(v));
+    const title=document.createElementNS('http://www.w3.org/2000/svg','title');
+    title.textContent=`${(12-i)*30} to ${(11-i)*30} minutes before the count: ${counts[i]} events`;
+    bar.append(title);svg.append(bar);
+  }
+  const total=counts.reduce((a,b)=>a+b,0),ai=pageItems.filter(e=>e.is_ai===true).length;
+  const summary=`Whole matching ledger: ${number(total)} events in the six hours ending ${stamp(windowEnd)} (12 half-hour buckets). Loaded page only: ${ai} AI, ${pageItems.length-ai} other.`;
+  $('spark-note').textContent=summary;
+  svg.setAttribute('aria-label',summary+' Bucket counts oldest to newest: '+counts.join(', ')+'.');
+}
+async function loadRate(filters,pageItems){
+  state.controllers.rate?.abort();
+  const controller=new AbortController();state.controllers.rate=controller;
+  clear($('activity-spark'));
+  $('spark-note').textContent='Loading six-hour counts for the complete matching set…';
+  const end=Math.floor(Date.now()/1000);
+  const base={};for(const k of ['kind','source','status','scope','session'])if(filters[k])base[k]=filters[k];
+  try{
+    const data=await Promise.all(Array.from({length:12},async (_,i)=>{
+      const until=end-(11-i)*1800;
+      const since=until-1799;
+      const response=await fetch(apiUrl('events',{...base,limit:1,offset:0,since,until}),{signal:controller.signal,cache:'no-store',credentials:'same-origin'});
+      if(!response.ok)throw Error('count request failed');
+      const body=await response.json();
+      if(!Number.isSafeInteger(body.total)||body.total<0)throw Error('invalid count');
+      return body.total;
+    }));
+    if(controller.signal.aborted)return;
+    renderRate(data,end,pageItems);
+  }catch(error){
+    if(controller.signal.aborted||error.name==='AbortError')return;
+    controller.abort();
+    clear($('activity-spark'));
+    $('spark-note').textContent='Six-hour event rate unavailable. Refresh Activity to retry; the timeline remains available.';
+    $('activity-spark').setAttribute('aria-label',$('spark-note').textContent);
+  }
+}
+async function loadActivity(){state.controllers.rate?.abort();clear($('activity-spark'));$('spark-note').textContent='Loading six-hour counts for the complete matching set…';const filters={limit:LIMIT,offset:state.activity};for(const k of ['kind','source','status','scope','session'])filters[k]=$('filter-'+k).value.trim();saveState();$('activity-status').textContent='Loading matching activity…';show($('activity-results'),stateBox('Loading activity','Checking the complete matching set on the server.'));try{const d=await request('activity','events',filters),items=d.items||[];const total=Number(d.total)||0;if(state.activity>0&&state.activity>=total){state.activity=Math.max(0,Math.ceil(total/LIMIT)-1)*LIMIT;return loadActivity()}if(!items.length){show($('activity-results'),stateBox(total?'No events on this page':Object.values(filters).some(v=>v&&v!==LIMIT)?'No events match these filters':'No activity recorded',total?'Try the previous page.':'Clear filters or wait for the next captured event.',{label:'Clear filters',run:resetActivity}))}else show($('activity-results'),...items.map(eventCard));$('activity-status').textContent=`${number(total)} matching events. Showing ${items.length?number(state.activity+1):0}–${number(state.activity+items.length)}.`;pageControls('activity',total,state.activity);void loadRate(filters,items)}catch(e){if(e.name==='AbortError')return;friendlyError('activity-results','Activity',loadActivity);$('activity-status').textContent='Activity could not be loaded.';$('spark-note').textContent='Six-hour event rate unavailable while activity is unavailable.'}}
+function resetActivity(){for(const k of ['kind','source','status','scope','session'])$('filter-'+k).value='';state.activity=0;loadActivity()}
+function searchCard(hit){const card=el('article','item');const head=el('div','item-head');head.append(el('strong','',hit.path||hit.source||'Result'),el('span','meta',hit.kind||''));card.append(head);if(hit.snippet)card.append(el('p','snippet',hit.snippet));const facts=el('div','facts');if(hit.file_id!==undefined)facts.append(el('span','','File '+hit.file_id));if(hit.chunk_id!==undefined)facts.append(el('span','','Chunk '+hit.chunk_id));if(hit.lexical_rank!=null)facts.append(el('span','','Text rank '+hit.lexical_rank));if(hit.vector_rank!=null)facts.append(el('span','','Vector rank '+hit.vector_rank));if(hit.event_id!==undefined)facts.append(el('span','','Event '+hit.event_id));if(hit.score!==undefined)facts.append(el('span','','Score '+Number(hit.score).toFixed(3)));card.append(facts);if(Array.isArray(hit.copies)&&hit.copies.length){const d=el('details','detail');d.append(el('summary','','Other matching paths'));for(const path of hit.copies)d.append(el('div','path',path));card.append(d)}if(hit.explanation||hit.rank_explanation||hit.ranking){const d=el('details','detail');d.append(el('summary','','Why this result ranked here'),el('div','',typeof(hit.explanation||hit.rank_explanation||hit.ranking)==='string'?(hit.explanation||hit.rank_explanation||hit.ranking):JSON.stringify(hit.explanation||hit.rank_explanation||hit.ranking)));card.append(d)}return card}
+async function doSearch(){const q=$('search-query').value.trim();state.query=q;if(!q){show($('search-results'),stateBox('Enter a query','Type a phrase or topic and choose Search.'));$('search-status').textContent='Enter a query to search indexed sources.';return}$('search-status').textContent='Searching…';show($('search-results'),stateBox('Searching','Checking indexed text and related content.'));try{const d=await request('search','find',{q,limit:LIMIT,offset:state.search});if(q!==state.query)return;const items=d.items||[],total=Number(d.total)||0;if(state.search>0&&state.search>=total){state.search=Math.max(0,Math.ceil(total/LIMIT)-1)*LIMIT;return doSearch()}if(!items.length)show($('search-results'),stateBox('No matching sources','Try another phrase or check index coverage below.'));else show($('search-results'),...items.map(searchCard));$('search-status').textContent=`${number(total)} matching sources. Showing ${items.length?number(state.search+1):0}–${number(state.search+items.length)}.`;if(d.degraded){const notice=el('div','notice','Search is partially available. Some sources may be missing while the semantic index is unavailable.');$('search-results').prepend(notice)}pageControls('search',total,state.search)}catch(e){if(e.name==='AbortError')return;friendlyError('search-results','Search',doSearch);$('search-status').textContent='Search could not be completed. Your query is still in the field.'}}
+function healthValue(obj,keys){for(const k of keys)if(obj&&obj[k]!==undefined&&obj[k]!==null)return obj[k];return null}
+function evidenceRow(name,value,detail){const row=el('div','evidence');row.append(el('strong','',name),el('span','',value==null?'Unknown':String(value)));if(detail)row.append(el('p','meta',detail));return row}
+function captureCard(source){
+  const row=el('div','evidence');
+  row.append(el('strong','',source.source||'Unknown source'));
+  const status=source.state==='observed'?'Observed':source.state==='not_observed'?'Not observed':'Unknown';
+  row.append(el('div',source.state==='not_observed'?'status-warn':'',status+(source.expected?' · expected':'')));
+  row.append(el('div','meta',countLabel(source.events,'recorded event')));
+  if(source.last_seen_at){
+    row.append(el('div','meta','Last event '+stamp(source.last_seen_at)+' ('+age(source.last_seen_at)+' ago)'));
+    if(Date.now()/1000-Number(source.last_seen_at)>86400)row.append(el('div','status-warn','No event recorded in the past 24 hours.'));
+  }
+  else row.append(el('div','meta','No event has been recorded from this source.'));
+  return row;
+}
+function syncTimer(runtime){
+  const units=runtime?.units;
+  const item=Array.isArray(units?.items)?units.items.find(x=>x.id==='argus-sync.timer'):null;
+  if(!item)return {label:'Unknown',detail:units?.state==='unavailable'?'Timer inspection unavailable':'Timer state unavailable'};
+  const active=String(item.active||'unknown');
+  return {label:active,detail:'argus-sync.timer '+active+(item.result&&item.result!=='success'?' · result '+item.result:'')};
+}
+async function loadHealth(){
+  show($('health-content'),stateBox('Checking health','Reading the local service contract.'));
+  show($('coverage-content'),stateBox('Checking coverage','Reading expected and observed capture sources.'));
+  try{
+    const d=await request('health','health');
+    const c=d.components||{},ledger=c.ledger||{},projection=c.projection||{},vector=c.vector||{},runtime=c.runtime||{};
+    const eventCount=healthValue(ledger,['events']);
+    const fileCount=healthValue(projection,['files']);
+    const vecCount=healthValue(vector,['chunks']);
+    $('metric-events').textContent=number(eventCount);
+    $('metric-files').textContent=number(fileCount);
+    $('metric-vectors').textContent=number(vecCount);
+    const sync=projection.last_successful_sync_at;
+    const syncSeconds=Number.isFinite(Number(sync))&&Number(sync)>0?Math.max(0,Math.floor(Date.now()/1000-Number(sync))):null;
+    $('metric-freshness').textContent=syncSeconds===null?'Unknown':age(sync)+' ago';
+    $('freshness-gauge').hidden=syncSeconds===null;
+    if(syncSeconds!==null)$('freshness-gauge').value=Math.max(0,900-syncSeconds);
+    $('freshness-detail').textContent=syncSeconds===null?'No successful sync observation':syncSeconds<=900?'Within 15-minute sync budget':'Past 15-minute sync budget';
+    const timer=syncTimer(runtime);
+    $('sync-timer-detail').textContent=timer.detail;
+    const list=el('div','health-list');
+    list.append(evidenceRow('Overall status',d.status||'Unknown'));
+    list.append(evidenceRow('Ledger integrity',ledger.integrity||'Unknown',countLabel(eventCount,'event')));
+    list.append(evidenceRow('File index',countLabel(fileCount,'file'),countLabel(projection.chunks,'chunk')));
+    list.append(evidenceRow('Vector state',vector.state||'Unknown',countLabel(vecCount,'chunk')));
+    list.append(evidenceRow('Embedding pending',number(vector.pending)));
+    list.append(evidenceRow('Last successful sync',syncSeconds===null?'Not observed':stamp(sync),syncSeconds===null?'The file index age is not a sync timestamp.':age(sync)+' ago'));
+    list.append(evidenceRow('Sync timer',timer.label,timer.detail));
+    if(c.schema)list.append(evidenceRow('Schema version',c.schema.version??'Unknown'));
+    show($('health-content'),list);
+    const sources=ledger.capture_sources;
+    if(Array.isArray(sources)&&sources.length){
+      const cov=el('div','coverage-list');
+      for(const source of sources)cov.append(captureCard(source));
+      show($('coverage-content'),cov);
+    }else if(Array.isArray(sources)){
+      show($('coverage-content'),stateBox('No expected sources reported','Capture configuration contains no source entries. Inspect the capture setup.'));
+    }else{
+      show($('coverage-content'),stateBox('Coverage unavailable','The health contract did not report expected sources. Inspect capture setup and retry.',{label:'Retry',run:loadHealth}));
+    }
+  }catch(e){
+    if(e.name==='AbortError')return;
+    friendlyError('health-content','Health',loadHealth);
+    friendlyError('coverage-content','Coverage',loadHealth);
+    for(const id of ['metric-events','metric-files','metric-vectors','metric-freshness'])$(id).textContent='Unavailable';
+    $('freshness-detail').textContent='Sync observation unavailable';
+    $('sync-timer-detail').textContent='Timer state unavailable';
+    $('freshness-gauge').hidden=true;
+  }
+}
+function dupeCard(group){const card=el('article','item');card.append(el('h3','','Matching content'));if(group.hash)card.append(el('div','meta','Hash '+group.hash));const paths=group.paths||[];for(const p of paths)card.append(el('div','path dupe-path',p));if(group.path)card.append(el('div','path dupe-path',group.path));return card}
+async function loadDuplicates(){$('duplicates-status').textContent='Loading duplicate evidence…';show($('duplicates-results'),stateBox('Loading duplicates','Checking matching indexed content.'));try{const d=await request('duplicates','duplicates',{limit:LIMIT,offset:state.duplicates}),items=d.items||[],total=Number(d.total)||0;if(state.duplicates>0&&state.duplicates>=total){state.duplicates=Math.max(0,Math.ceil(total/LIMIT)-1)*LIMIT;return loadDuplicates()}if(!items.length)show($('duplicates-results'),stateBox('No duplicate groups','Argus found no matching indexed content in this view.'));else show($('duplicates-results'),...items.map(dupeCard));$('duplicates-status').textContent=`${number(total)} duplicate groups. Showing ${items.length?number(state.duplicates+1):0}–${number(state.duplicates+items.length)}.`;pageControls('duplicates',total,state.duplicates)}catch(e){if(e.name==='AbortError')return;friendlyError('duplicates-results','Duplicate evidence',loadDuplicates);$('duplicates-status').textContent='Duplicate evidence could not be loaded.'}}
+function debounce(key,fn){clearTimeout(state.timers[key]);state.timers[key]=setTimeout(fn,300)}
+restoreState();$('search-form').addEventListener('submit',e=>{e.preventDefault();state.search=0;doSearch()});$('activity-refresh').addEventListener('click',loadActivity);$('activity-reset').addEventListener('click',resetActivity);$('health-refresh').addEventListener('click',loadHealth);$('duplicates-refresh').addEventListener('click',loadDuplicates);for(const k of ['kind','source','status'])$('filter-'+k).addEventListener('change',()=>{state.activity=0;loadActivity()});for(const k of ['scope','session'])$('filter-'+k).addEventListener('input',()=>debounce(k,()=>{state.activity=0;loadActivity()}));for(const name of ['activity','search','duplicates'])for(const direction of ['prev','next'])$(name+'-'+direction).addEventListener('click',()=>{state[name]=Math.max(0,state[name]+(direction==='next'?LIMIT:-LIMIT));({activity:loadActivity,search:doSearch,duplicates:loadDuplicates})[name]()});loadHealth();loadActivity();loadDuplicates();
+</script>
+</body>
+</html>
