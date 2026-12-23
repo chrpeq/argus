@@ -1,0 +1,8 @@
+{"harness": "zsh", "note": "Synthetic zsh precmd captures (no real activity).",
+ "cases": [
+  {"name": "success", "event": "command", "input": {"cmd": "make", "cwd": "/srv/projects/argus", "exit": 0, "duration_ms": 120, "seq": 1, "session_id": "zsh-9-1"}, "expect": {"kind": "cmd.run", "status": "ok", "scope": "argus", "uid_suffix": ":command:1"}},
+  {"name": "failure", "event": "command", "input": {"cmd": "false", "cwd": "/srv/ops", "exit": 1, "seq": 2, "session_id": "zsh-9-1"}, "expect": {"kind": "cmd.fail", "status": "fail"}},
+  {"name": "interrupted", "event": "command", "input": {"cmd": "sleep 9", "cwd": "/srv/ops", "exit": 130, "seq": 3, "session_id": "zsh-9-1"}, "expect": {"kind": "cmd.fail", "status": "interrupted"}},
+  {"name": "missing exit", "event": "command", "input": {"cmd": "ls"}, "expect": {"kind": "cmd.run", "status": null}},
+  {"name": "missing cmd refused", "event": "command", "input": {"cwd": "/"}, "expect": {"error": true}}
+ ]}
