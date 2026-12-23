@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "state_dir": "/var/lib/argus",
+  "cache_dir": "/var/cache/argus",
+  "log_dir": "/var/log/argus",
+  "capture_policy": "/etc/argus/capture.json",
+  "utc_offset": "+00:00",
+  "corpus": {
+    "roots": [],
+    "deny": ["/proc", "/sys", "/dev", "/run", "/boot"],
+    "restricted": [],
+    "markdown_only_lanes": []
+  },
+  "scope": {"project_roots": []}
+}
