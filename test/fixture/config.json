@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "corpus": {
+    "markdown_only_lanes": ["ops/review"],
+    "restricted": [
+      {"prefix": "/srv/library", "admit": ["/srv/library/notes"], "markdown_only": true}
+    ]
+  },
+  "scope": {"project_roots": ["/srv/projects"]},
+  "health": {"capture_sources": ["hook:claude", "hook:codex", "hook:zsh"]}
+}
