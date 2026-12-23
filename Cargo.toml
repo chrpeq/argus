@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/argus-core", "crates/argus-cli", "crates/argus-mcp", "crates/argus-http"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2021"
+# File::try_lock (1.89) is the newest std API the crates use; cargo names this instead of a bare
+# compile error on an older toolchain.
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/chrpeq/argus"
+
+[workspace.dependencies]
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+clap = { version = "4", features = ["derive"] }
+blake3 = "1"
+notify = "6"
+rmcp = { version = "1.8", features = ["server", "macros", "transport-io"] }
+tokio = { version = "1", features = ["full"] }
+schemars = "1.0"
+regex = "1"
