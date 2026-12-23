@@ -1,0 +1,20 @@
+{
+  "name": "argus",
+  "version": "1.1.0",
+  "description": "Argus capture and recall for Codex: lifecycle hooks append normalized evidence to the local Argus ledger, and the Argus MCP server reads, searches and records evidence or proposals.",
+  "author": {
+    "name": "Argus"
+  },
+  "license": "MIT",
+  "keywords": ["argus", "ledger", "capture", "recall", "mcp", "hooks"],
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Argus",
+    "shortDescription": "Local activity ledger capture and recall",
+    "longDescription": "Captures Codex session, prompt, tool, sub-agent, compaction, stop and interrupt events into the machine-local Argus ledger through `argus capture codex`, and exposes the Argus MCP tools (events, event, source, find, duplicates, health, capabilities, tail, search, semantic, stats, log, propose). Everything stays on this machine; there is no network access and no automatic update.",
+    "developerName": "Argus",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"]
+  }
+}
