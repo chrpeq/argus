@@ -1,0 +1,18 @@
+[package]
+name = "argus-http"
+description = "argus HTTP adapter — read-only dashboard and JSON API over argus-core."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "argus-http"
+path = "src/main.rs"
+
+[dependencies]
+argus-core = { path = "../argus-core", features = ["embed"] }
+serde_json.workspace = true
+tiny_http = "0.12"
+base64 = "0.22"
+libc = "0.2"
